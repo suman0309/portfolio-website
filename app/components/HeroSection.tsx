@@ -245,7 +245,7 @@ export default function HeroSection() {
                   transition={{ duration: 1.5, repeat: Infinity }}
                 />
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.65rem", letterSpacing: "0.15em", color: "#00FF88" }}>
-                  AVAILABLE_FOR_HIRE
+                  
                 </span>
               </div>
               <div className="holo-badge">KIIT University · 2024–Present</div>

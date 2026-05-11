@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Orbitron, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
+const orbitron = Orbitron({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600", "700", "800", "900"],
   display: "swap",
 });
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
   display: "swap",
 });
 
@@ -37,10 +44,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable}`}
-      style={{ fontFamily: "var(--font-inter, sans-serif)" }}
+      className={`${orbitron.variable} ${inter.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-screen overflow-x-hidden" style={{ background: "#050505" }}>
+      <body className="min-h-screen overflow-x-hidden" style={{ background: "#020409" }}>
+        {/* Scanlines overlay */}
+        <div className="scanlines" />
         {children}
       </body>
     </html>

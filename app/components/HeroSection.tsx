@@ -1,249 +1,416 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import HeroCanvas3D from "./HeroCanvas";
 
 const ROLES = ["AI/ML Developer", "Full-Stack Engineer", "DSA Enthusiast", "Open Source Builder"];
 
-/* ── Role Cycler ─── */
-function RoleCycler() {
+/* ── Typewriter Role ─── */
+function TypewriterRole() {
   const [index, setIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
   useEffect(() => {
-    const t = setInterval(() => setIndex((p) => (p + 1) % ROLES.length), 2800);
-    return () => clearInterval(t);
-  }, []);
+    const current = ROLES[index];
+    const speed = deleting ? 35 : 70;
+
+    const timer = setTimeout(() => {
+      if (!deleting) {
+        setDisplayed(current.slice(0, displayed.length + 1));
+        if (displayed.length + 1 === current.length) {
+          setTimeout(() => setDeleting(true), 1800);
+        }
+      } else {
+        setDisplayed(current.slice(0, displayed.length - 1));
+        if (displayed.length === 0) {
+          setDeleting(false);
+          setIndex((p) => (p + 1) % ROLES.length);
+        }
+      }
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [displayed, deleting, index]);
 
   return (
-    <div className="relative overflow-hidden" style={{ height: "2rem", minWidth: "220px" }}>
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={index}
-          initial={{ y: 28, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -28, opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 flex items-center font-bold"
-          style={{ color: "#CC0000", fontFamily: "var(--font-heading)", fontSize: "1.25rem", whiteSpace: "nowrap" }}
-        >
-          {ROLES[index]}
-        </motion.span>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/* ── Stat Card ─── */
-function StatCard({ value, label, icon }: { value: string; label: string; icon: string }) {
-  return (
-    <motion.div
-      className="card px-5 py-4 flex flex-col gap-1 text-center"
-      whileHover={{ scale: 1.04, y: -3 }}
+    <span
+      style={{
+        fontFamily: "var(--font-mono)",
+        color: "#00F5FF",
+        fontSize: "1.1rem",
+        letterSpacing: "0.08em",
+      }}
     >
-      <span className="text-2xl mb-1">{icon}</span>
-      <span className="text-2xl font-bold gradient-text" style={{ fontFamily: "var(--font-heading)" }}>{value}</span>
-      <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>{label}</span>
-    </motion.div>
-  );
-}
-
-/* ── SVG Spider-Man Hero Illustration ─── */
-function SpiderManHero() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8, y: 30 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
-      className="relative flex items-center justify-center"
-    >
-      {/* Glow circle */}
-      <div
-        className="absolute w-80 h-80 rounded-full"
+      {displayed}
+      <span
         style={{
-          background: "radial-gradient(circle, rgba(204,0,0,0.12) 0%, rgba(255,179,186,0.08) 50%, transparent 70%)",
+          borderRight: "2px solid #00F5FF",
+          marginLeft: 2,
+          animation: "blink-cursor 0.8s infinite",
+          display: "inline-block",
+          height: "1em",
+          verticalAlign: "text-bottom",
         }}
       />
-      {/* Web lines radiating */}
-      <svg className="absolute w-96 h-96 animate-spin-slow" viewBox="0 0 400 400" fill="none">
-        {[0,30,60,90,120,150,180,210,240,270,300,330].map((angle) => (
-          <line
-            key={angle}
-            x1="200" y1="200"
-            x2={200 + 190 * Math.cos((angle * Math.PI) / 180)}
-            y2={200 + 190 * Math.sin((angle * Math.PI) / 180)}
-            stroke="#CC0000" strokeWidth="0.7" opacity="0.15"
-          />
-        ))}
-        {[40, 80, 120, 160, 190].map((r) => (
-          <circle key={r} cx="200" cy="200" r={r} stroke="#CC0000" strokeWidth="0.6" opacity="0.1" />
-        ))}
-      </svg>
+    </span>
+  );
+}
 
-      {/* Spider-Man SVG figure — large, dynamic */}
-      <svg
-        width="320"
-        height="380"
-        viewBox="0 0 320 380"
-        className="relative z-10 animate-float"
-        style={{ filter: "drop-shadow(0 20px 40px rgba(204,0,0,0.25))" }}
+/* ── Glitch Heading ─── */
+function GlitchHeading({ text, color = "#E8F4FF" }: { text: string; color?: string }) {
+  return (
+    <span
+      className="relative inline-block"
+      data-text={text}
+      style={{ color }}
+    >
+      {text}
+      <span
+        className="absolute inset-0"
+        style={{
+          color: "#00F5FF",
+          clipPath: "inset(0 0 95% 0)",
+          animation: "glitch-1 6s infinite",
+          opacity: 0.7,
+        }}
+        aria-hidden
       >
-        {/* Web from left hand going up-left */}
-        <path d="M95 140 Q40 80 10 30" stroke="#CC0000" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
-        <path d="M95 140 Q30 100 5 60" stroke="#CC0000" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.4" />
-        <path d="M95 140 Q50 90 20 45" stroke="#CC0000" strokeWidth="0.8" strokeLinecap="round" fill="none" opacity="0.25" />
+        {text}
+      </span>
+      <span
+        className="absolute inset-0"
+        style={{
+          color: "#FF006E",
+          clipPath: "inset(70% 0 0 0)",
+          animation: "glitch-2 6s infinite 0.1s",
+          opacity: 0.5,
+        }}
+        aria-hidden
+      >
+        {text}
+      </span>
+    </span>
+  );
+}
 
-        {/* Web from right hand going up-right */}
-        <path d="M225 140 Q280 80 310 30" stroke="#CC0000" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
-        <path d="M225 140 Q290 100 315 60" stroke="#CC0000" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.4" />
-
-        {/* Body */}
-        <ellipse cx="160" cy="210" rx="52" ry="68" fill="#CC0000" />
-        {/* Legs */}
-        <path d="M130 268 Q110 310 100 350" stroke="#003B8E" strokeWidth="22" strokeLinecap="round" fill="none" />
-        <path d="M190 268 Q210 310 220 350" stroke="#003B8E" strokeWidth="22" strokeLinecap="round" fill="none" />
-        {/* Feet */}
-        <ellipse cx="100" cy="353" rx="16" ry="9" fill="#003B8E" />
-        <ellipse cx="220" cy="353" rx="16" ry="9" fill="#003B8E" />
-        {/* Arms */}
-        <path d="M112 190 Q70 160 50 140" stroke="#CC0000" strokeWidth="20" strokeLinecap="round" fill="none" />
-        <path d="M208 190 Q250 160 270 140" stroke="#CC0000" strokeWidth="20" strokeLinecap="round" fill="none" />
-        {/* Hands */}
-        <ellipse cx="52" cy="138" rx="12" ry="10" fill="#CC0000" />
-        <ellipse cx="268" cy="138" rx="12" ry="10" fill="#CC0000" />
-        {/* Web shooter wrist left */}
-        <rect x="44" y="142" width="16" height="7" rx="3" fill="#003B8E" />
-        <rect x="260" y="142" width="16" height="7" rx="3" fill="#003B8E" />
-        {/* Head */}
-        <ellipse cx="160" cy="140" rx="46" ry="48" fill="#CC0000" />
-        {/* Mask eyes — big comic style */}
-        <ellipse cx="140" cy="134" rx="18" ry="15" fill="white" />
-        <ellipse cx="180" cy="134" rx="18" ry="15" fill="white" />
-        <ellipse cx="140" cy="134" rx="12" ry="10" fill="#003B8E" />
-        <ellipse cx="180" cy="134" rx="12" ry="10" fill="#003B8E" />
-        {/* Eye shine */}
-        <ellipse cx="133" cy="130" rx="4" ry="3" fill="white" opacity="0.7" />
-        <ellipse cx="173" cy="130" rx="4" ry="3" fill="white" opacity="0.7" />
-        {/* Web lines on suit — horizontal */}
-        {[150, 165, 180, 195, 210, 225, 245].map((y) => (
-          <path
-            key={y}
-            d={`M${160 - Math.sqrt(Math.max(0, 52*52 - (y-210)*(y-210)/1.7))} ${y} Q160 ${y-4} ${160 + Math.sqrt(Math.max(0, 52*52 - (y-210)*(y-210)/1.7))} ${y}`}
-            stroke="#8B0000" strokeWidth="1" fill="none" opacity="0.35"
-          />
-        ))}
-        {/* Chest spider */}
-        <path d="M160 195 L148 207 L140 220 L150 212 L160 222 L170 212 L180 220 L172 207 Z" fill="#1A1A1A" opacity="0.5" />
-        <path d="M160 195 L155 180 M160 195 L165 180 M160 195 L145 188 M160 195 L175 188" stroke="#1A1A1A" strokeWidth="1.5" opacity="0.4" />
-      </svg>
+/* ── Cyber Stat ─── */
+function CyberStat({ value, label, color }: { value: string; label: string; color: string }) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.05, y: -4 }}
+      className="cyber-card p-5 text-center flex flex-col items-center gap-1"
+    >
+      <div
+        className="stat-number"
+        style={{
+          background: `linear-gradient(135deg, ${color}, #00F5FF)`,
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          filter: `drop-shadow(0 0 10px ${color}66)`,
+        }}
+      >
+        {value}
+      </div>
+      <span
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.6rem",
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          color: "var(--text-muted)",
+        }}
+      >
+        {label}
+      </span>
     </motion.div>
+  );
+}
+
+/* ── Matrix Rain (column) — deterministic to avoid hydration mismatch ─── */
+function seededRandom(seed: number) {
+  const x = Math.sin(seed + 1) * 10000;
+  return x - Math.floor(x);
+}
+
+function MatrixRain() {
+  const chars = "01ABCDEF∞∆Ω∑∏∈";
+  const columns = 12;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
+      {Array.from({ length: columns }).map((_, col) => {
+        const dur = seededRandom(col * 17) * 8 + 6;
+        const del = seededRandom(col * 31) * 5;
+        return (
+          <motion.div
+            key={col}
+            className="absolute top-0 bottom-0 flex flex-col"
+            style={{
+              left: `${(col / columns) * 100}%`,
+              width: 20,
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.65rem",
+              color: "#00F5FF",
+              lineHeight: 1.4,
+            }}
+            animate={{ y: ["-100%", "100%"] }}
+            transition={{ duration: dur, repeat: Infinity, ease: "linear", delay: del }}
+          >
+            {Array.from({ length: 30 }).map((_, i) => {
+              const opacity = seededRandom(col * 100 + i);
+              const charIdx = Math.floor(seededRandom(col * 200 + i) * chars.length);
+              return (
+                <span key={i} style={{ opacity }}>
+                  {chars[charIdx]}
+                </span>
+              );
+            })}
+          </motion.div>
+        );
+      })}
+    </div>
   );
 }
 
 /* ── Hero Section ─── */
 export default function HeroSection() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.3 } },
   };
   const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+    hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
   };
 
   return (
-    <section id="hero" className="relative min-h-screen w-full flex items-center overflow-hidden web-bg">
-      {/* Warm gradient overlay */}
+    <section
+      id="hero"
+      ref={ref}
+      className="relative min-h-screen w-full flex items-center overflow-hidden cyber-grid"
+      style={{ background: "var(--bg-void)" }}
+    >
+      {/* Deep space gradient */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 80% 70% at 20% 50%, rgba(255,240,230,0.85) 0%, rgba(255,248,242,0.6) 60%, transparent 100%)",
+            "radial-gradient(ellipse 60% 80% at 10% 50%, rgba(123,47,255,0.12) 0%, transparent 60%), radial-gradient(ellipse 50% 70% at 90% 20%, rgba(0,245,255,0.08) 0%, transparent 60%)",
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 xl:px-24 w-full pt-24 pb-16">
+      {/* Glow orbs */}
+      <div className="glow-orb glow-orb-purple absolute" style={{ width: 500, height: 500, top: "10%", left: "-10%" }} />
+      <div className="glow-orb glow-orb-cyan absolute" style={{ width: 400, height: 400, bottom: "10%", right: "5%" }} />
+
+      {/* Matrix rain */}
+      <MatrixRain />
+
+      {/* Horizontal scan lines */}
+      <motion.div
+        className="absolute left-0 right-0 h-px pointer-events-none"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(0,245,255,0.3), transparent)" }}
+        animate={{ top: ["0%", "100%"] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear", repeatDelay: 4 }}
+      />
+
+      <motion.div
+        className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 w-full pt-32 pb-24"
+        style={{ y, opacity }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left — Text */}
-          <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            {/* Pre-heading */}
-            <motion.div variants={itemVariants} className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-0.5 rounded-full" style={{ background: "#CC0000" }} />
-              <span className="section-label">With great power comes great portfolio</span>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="space-y-6"
+          >
+            {/* Status badge */}
+            <motion.div variants={itemVariants} className="flex items-center gap-3">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded"
+                style={{ background: "rgba(0,245,255,0.06)", border: "1px solid rgba(0,245,255,0.2)" }}>
+                <motion.div
+                  className="w-2 h-2 rounded-full"
+                  style={{ background: "#00FF88" }}
+                  animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.65rem", letterSpacing: "0.15em", color: "#00FF88" }}>
+                  AVAILABLE_FOR_HIRE
+                </span>
+              </div>
+              <div className="holo-badge">KIIT University · 2024–Present</div>
             </motion.div>
 
-            {/* Name */}
-            <motion.h1
-              variants={itemVariants}
-              className="font-bold mb-3 leading-none tracking-tight"
-              style={{ fontFamily: "var(--font-heading)", color: "#1A1A2E", fontSize: "clamp(3rem,8vw,5.5rem)" }}
-            >
-              Suman
-              <br />
-              <span className="gradient-text">Mondal</span>
-            </motion.h1>
+            {/* Name with glitch */}
+            <motion.div variants={itemVariants}>
+              <motion.h1
+                className="font-bold leading-none"
+                style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.8rem, 8vw, 5.5rem)" }}
+              >
+                <GlitchHeading text="SUMAN" color="#E8F4FF" />
+                <br />
+                <span
+                  style={{
+                    background: "linear-gradient(135deg, #00F5FF 0%, #7B2FFF 50%, #FF006E 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                    filter: "drop-shadow(0 0 20px rgba(0,245,255,0.3))",
+                    display: "block",
+                  }}
+                >
+                  MONDAL
+                </span>
+              </motion.h1>
+            </motion.div>
 
-            {/* Role cycler */}
-            <motion.div variants={itemVariants} className="flex items-center gap-3 mb-5 text-lg" style={{ color: "#6B6B80" }}>
-              <span style={{ fontWeight: 500 }}>I build as a</span>
-              <RoleCycler />
+            {/* Role */}
+            <motion.div variants={itemVariants} className="flex items-center gap-2 text-lg">
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.75rem", color: "var(--text-muted)", letterSpacing: "0.1em" }}>
+                &gt;_
+              </span>
+              <TypewriterRole />
             </motion.div>
 
             {/* Description */}
-            <motion.p variants={itemVariants} className="text-base leading-relaxed mb-8 max-w-lg" style={{ color: "#6B6B80" }}>
+            <motion.p
+              variants={itemVariants}
+              className="max-w-lg leading-relaxed"
+              style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: "1.8" }}
+            >
               B.Tech CSE student at{" "}
-              <span style={{ color: "#1A1A2E", fontWeight: 600 }}>KIIT University</span>{" "}
-              (9.02 CGPA). SIH finalist, Hackfest 2025 participant, and 4× Meta certified developer — swinging through
-              full-stack and AI/ML.
+              <span style={{ color: "#00F5FF", fontWeight: 600 }}>KIIT University</span>{" "}
+              with a{" "}
+              <span style={{ color: "#7B2FFF", fontWeight: 600 }}>9.02 CGPA</span>.
+              SIH finalist, Hackfest 2025 participant, and{" "}
+              <span style={{ color: "#FF006E", fontWeight: 600 }}>4× Meta certified</span>{" "}
+              developer — building the future with AI/ML & full-stack tech.
             </motion.p>
 
             {/* Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-12">
-              <motion.a href="#projects" className="btn-primary" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                View Projects
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+            <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+              <motion.a
+                href="#projects"
+                className="btn-primary"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  EXPLORE_WORK
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
               </motion.a>
-              <motion.a href="#contact" className="btn-outline" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                Get in Touch
+              <motion.a
+                href="#contact"
+                className="btn-outline"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                INIT_CONTACT
+              </motion.a>
+              <motion.a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+                style={{ borderColor: "#7B2FFF", color: "#7B2FFF" }}
+                whileHover={{ scale: 1.05, background: "rgba(123,47,255,0.1)", boxShadow: "0 0 20px rgba(123,47,255,0.4)" }}
+                whileTap={{ scale: 0.97 }}
+              >
+                RESUME.PDF
               </motion.a>
             </motion.div>
 
             {/* Stats */}
-            <motion.div variants={itemVariants} className="grid grid-cols-3 gap-4 max-w-xs">
-              <StatCard value="9.02" label="CGPA" icon="🎓" />
-              <StatCard value="4×" label="Meta Certs" icon="📜" />
-              <StatCard value="3+" label="Projects" icon="🚀" />
+            <motion.div variants={itemVariants} className="grid grid-cols-3 gap-3 max-w-xs">
+              <CyberStat value="9.02" label="CGPA" color="#00F5FF" />
+              <CyberStat value="4×" label="CERTS" color="#7B2FFF" />
+              <CyberStat value="3+" label="PROJECTS" color="#FF006E" />
+            </motion.div>
+
+            {/* Social links */}
+            <motion.div variants={itemVariants} className="flex items-center gap-4">
+              {[
+                { href: "https://github.com/suman0309", label: "GitHub" },
+                { href: "https://linkedin.com/in/suman-mondal-066683365", label: "LinkedIn" },
+                { href: "mailto:sumanmondal06121977@gmail.com", label: "Email" },
+              ].map((s) => (
+                <motion.a
+                  key={s.label}
+                  href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.65rem",
+                    letterSpacing: "0.1em",
+                    color: "var(--text-dim)",
+                    textDecoration: "none",
+                  }}
+                  whileHover={{ color: "#00F5FF", y: -2 }}
+                >
+                  {s.label}
+                </motion.a>
+              ))}
             </motion.div>
           </motion.div>
 
-          {/* Right — Spider-Man illustration */}
-          <div className="hidden lg:flex justify-center items-center">
-            <SpiderManHero />
-          </div>
+          {/* Right — 3D Canvas */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+            className="hidden lg:flex justify-center items-center"
+            style={{ height: 520 }}
+          >
+            <HeroCanvas3D />
+          </motion.div>
         </div>
-      </div>
-
-      {/* Bottom fade */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-24 pointer-events-none"
-        style={{ background: "linear-gradient(to top, var(--bg-primary), transparent)" }}
-      />
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
+        transition={{ delay: 2 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
       >
-        <span className="text-xs tracking-widest uppercase" style={{ color: "#A0A0B0" }}>Scroll</span>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.55rem", letterSpacing: "0.3em", color: "var(--text-dim)" }}>
+          SCROLL
+        </span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-          className="w-0.5 h-8 rounded-full"
-          style={{ background: "linear-gradient(to bottom, #CC0000, transparent)" }}
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          style={{
+            width: 1,
+            height: 40,
+            background: "linear-gradient(to bottom, #00F5FF, transparent)",
+            boxShadow: "0 0 6px #00F5FF",
+          }}
         />
       </motion.div>
+
+      {/* Corner decorations */}
+      <div className="absolute top-8 left-8 w-12 h-12 pointer-events-none opacity-40"
+        style={{ borderTop: "1px solid #00F5FF", borderLeft: "1px solid #00F5FF" }} />
+      <div className="absolute top-8 right-8 w-12 h-12 pointer-events-none opacity-40"
+        style={{ borderTop: "1px solid #7B2FFF", borderRight: "1px solid #7B2FFF" }} />
+      <div className="absolute bottom-8 left-8 w-12 h-12 pointer-events-none opacity-40"
+        style={{ borderBottom: "1px solid #FF006E", borderLeft: "1px solid #FF006E" }} />
+      <div className="absolute bottom-8 right-8 w-12 h-12 pointer-events-none opacity-40"
+        style={{ borderBottom: "1px solid #00F5FF", borderRight: "1px solid #00F5FF" }} />
     </section>
   );
 }

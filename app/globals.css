@@ -1,213 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
 @import "tailwindcss";
 
-/* ─── Spider-Man Design Tokens ───────────────────────────────── */
+/* ─── Cyberpunk Nexus Design Tokens ──────────────────────── */
 :root {
-  --bg-primary:    #FFF8F2;
-  --bg-secondary:  #FFF0E6;
-  --bg-card:       #FFFFFF;
-  --bg-pink:       #FFE8E8;
-  --accent-red:    #CC0000;
-  --accent-red2:   #E63946;
-  --accent-blue:   #003B8E;
-  --accent-pink:   #FFB3BA;
-  --accent-web:    #CC0000;
-  --text-primary:  #1A1A2E;
-  --text-muted:    #6B6B80;
-  --text-light:    #A0A0B0;
-  --border:        rgba(204, 0, 0, 0.12);
-  --border-hover:  rgba(204, 0, 0, 0.35);
-  --shadow:        rgba(204, 0, 0, 0.12);
-  --font-heading:  "Space Grotesk", sans-serif;
-  --font-body:     "Inter", sans-serif;
+  --bg-void:       #020409;
+  --bg-deep:       #050A12;
+  --bg-card:       rgba(8, 16, 32, 0.85);
+  --bg-card-hover: rgba(12, 24, 48, 0.95);
+  --neon-cyan:     #00F5FF;
+  --neon-purple:   #BF00FF;
+  --neon-pink:     #FF006E;
+  --neon-green:    #00FF88;
+  --neon-gold:     #FFD700;
+  --accent-1:      #7B2FFF;
+  --accent-2:      #00C8FF;
+  --text-primary:  #E8F4FF;
+  --text-muted:    #7090B0;
+  --text-dim:      #3A5070;
+  --border-neon:   rgba(0, 245, 255, 0.2);
+  --border-purple: rgba(191, 0, 255, 0.3);
+  --glow-cyan:     0 0 20px rgba(0, 245, 255, 0.4), 0 0 60px rgba(0, 245, 255, 0.15);
+  --glow-purple:   0 0 20px rgba(123, 47, 255, 0.5), 0 0 60px rgba(123, 47, 255, 0.2);
+  --glow-pink:     0 0 20px rgba(255, 0, 110, 0.4), 0 0 60px rgba(255, 0, 110, 0.15);
+  --font-display:  'Orbitron', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-mono:     'JetBrains Mono', monospace;
 }
 
 @theme inline {
-  --color-background: var(--bg-primary);
+  --color-background: var(--bg-void);
   --color-foreground: var(--text-primary);
 }
 
-/* ─── Reset & Base ───────────────────────────────────────────── */
+/* ─── Force Dark Mode ────────────────────────────────────── */
+@media (prefers-color-scheme: light) {
+  :root { color-scheme: dark; }
+  html { background: #020409 !important; }
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--bg-void);
+}
 
 body {
-  background: var(--bg-primary);
+  background: var(--bg-void);
   color: var(--text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
-/* ─── Selection ──────────────────────────────────────────────── */
-::selection { background: rgba(204, 0, 0, 0.18); color: var(--accent-red); }
-
-/* ─── Scrollbar ──────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg-secondary); }
-::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 2px; }
-
-/* ─── Web Pattern SVG Background ────────────────────────────── */
-.web-bg {
-  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23CC0000' stroke-opacity='0.05' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='10'/%3E%3Ccircle cx='60' cy='60' r='25'/%3E%3Ccircle cx='60' cy='60' r='40'/%3E%3Ccircle cx='60' cy='60' r='55'/%3E%3Cline x1='60' y1='5' x2='60' y2='115'/%3E%3Cline x1='5' y1='60' x2='115' y2='60'/%3E%3Cline x1='17' y1='17' x2='103' y2='103'/%3E%3Cline x1='103' y1='17' x2='17' y2='103'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+/* ─── Selection ──────────────────────────────────────────── */
+::selection {
+  background: rgba(123, 47, 255, 0.35);
+  color: var(--neon-cyan);
 }
 
-/* ─── Typography ─────────────────────────────────────────────── */
-h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.03em; line-height: 1.1; }
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple));
+  border-radius: 2px;
+}
 
-/* ─── Gradient Text ──────────────────────────────────────────── */
+/* ─── Typography ─────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* ─── Neon Text ──────────────────────────────────────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #CC0000 0%, #E63946 50%, #003B8E 100%);
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--accent-1) 50%, var(--neon-pink) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gradient-text-pink {
-  background: linear-gradient(135deg, #CC0000 0%, #FF6B8A 100%);
+.gradient-text-2 {
+  background: linear-gradient(135deg, var(--neon-purple) 0%, var(--neon-cyan) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ─── Card ───────────────────────────────────────────────────── */
-.card {
+.neon-glow-text {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.8), 0 0 30px rgba(0, 245, 255, 0.4);
+}
+
+/* ─── Cyberpunk Card ─────────────────────────────────────── */
+.cyber-card {
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(204, 0, 0, 0.06);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-.card:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 8px 40px rgba(204, 0, 0, 0.12);
+  border: 1px solid var(--border-neon);
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* ─── Section Label ──────────────────────────────────────────── */
+.cyber-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cyber-card:hover {
+  border-color: rgba(0, 245, 255, 0.5);
+  background: var(--bg-card-hover);
+  box-shadow: var(--glow-cyan), inset 0 0 40px rgba(0, 245, 255, 0.03);
+  transform: translateY(-4px);
+}
+
+.cyber-card:hover::before { opacity: 1; }
+
+/* Corner cuts */
+.cyber-card-corner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-neon);
+  backdrop-filter: blur(20px);
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  transition: all 0.4s ease;
+}
+.cyber-card-corner:hover {
+  border-color: rgba(123, 47, 255, 0.5);
+  box-shadow: var(--glow-purple);
+}
+
+/* ─── Section Label ──────────────────────────────────────── */
 .section-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--accent-red);
+  color: var(--neon-cyan);
+  opacity: 0.8;
 }
 
-/* ─── Tech Tag ───────────────────────────────────────────────── */
+/* ─── Tech Tag ───────────────────────────────────────────── */
 .tech-tag {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  background: rgba(204, 0, 0, 0.08);
-  border: 1px solid rgba(204, 0, 0, 0.18);
-  color: var(--accent-red);
-  transition: all 0.2s ease;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  background: rgba(0, 245, 255, 0.06);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  color: var(--neon-cyan);
+  transition: all 0.25s ease;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
 }
 .tech-tag:hover {
-  background: rgba(204, 0, 0, 0.16);
-  border-color: rgba(204, 0, 0, 0.4);
+  background: rgba(0, 245, 255, 0.15);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.25);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(204, 0, 0, 0.15);
 }
 
-/* ─── Buttons ────────────────────────────────────────────────── */
+/* ─── Buttons ────────────────────────────────────────────── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 28px;
-  border-radius: 999px;
-  font-family: var(--font-heading);
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.875rem;
-  background: var(--accent-red);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
   color: #fff;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(204, 0, 0, 0.35);
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  transition: all 0.3s ease;
   text-decoration: none;
+  box-shadow: 0 0 20px rgba(123, 47, 255, 0.4);
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--accent-1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 .btn-primary:hover {
-  background: #b50000;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(204, 0, 0, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(123, 47, 255, 0.6), 0 0 60px rgba(0, 200, 255, 0.2);
 }
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary span { position: relative; z-index: 1; }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 28px;
-  border-radius: 999px;
-  font-family: var(--font-heading);
+  gap: 10px;
+  padding: 13px 32px;
+  font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   background: transparent;
-  color: var(--text-primary);
-  border: 2px solid var(--border-hover);
+  color: var(--neon-cyan);
+  border: 1px solid var(--neon-cyan);
   cursor: pointer;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
   transition: all 0.3s ease;
   text-decoration: none;
 }
 .btn-outline:hover {
-  background: var(--bg-pink);
-  border-color: var(--accent-red);
-  color: var(--accent-red);
+  background: rgba(0, 245, 255, 0.1);
+  box-shadow: var(--glow-cyan);
   transform: translateY(-2px);
 }
 
-/* ─── Nav Link ───────────────────────────────────────────────── */
+/* ─── Nav Link ───────────────────────────────────────────── */
 .nav-link {
   position: relative;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  letter-spacing: 0.02em;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease;
   text-decoration: none;
 }
 .nav-link::after {
-  content: "";
+  content: '';
   position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent-red);
-  border-radius: 1px;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
   transition: width 0.3s ease;
 }
-.nav-link:hover { color: var(--accent-red); }
+.nav-link:hover { color: var(--neon-cyan); }
 .nav-link:hover::after { width: 100%; }
 
-/* ─── Web Divider ────────────────────────────────────────────── */
-.web-divider {
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(to right, transparent, rgba(204,0,0,0.25), transparent);
-  position: relative;
+/* ─── Scanlines Overlay ──────────────────────────────────── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
 }
 
-/* ─── Animations ─────────────────────────────────────────────── */
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes web-sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+/* ─── Cyber Grid BG ──────────────────────────────────────── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
 
-.animate-float { animation: float 4s ease-in-out infinite; }
-.animate-sway  { animation: web-sway 3s ease-in-out infinite; transform-origin: top center; }
-.animate-spin-slow { animation: spin-slow 20s linear infinite; }
-
-/* ─── Spider icon ────────────────────────────────────────────── */
-.spider-dot {
-  width: 10px; height: 10px;
+/* ─── Glow Orbs ──────────────────────────────────────────── */
+.glow-orb {
+  position: absolute;
   border-radius: 50%;
-  background: var(--accent-red);
-  box-shadow: 0 0 8px rgba(204,0,0,0.5);
+  filter: blur(80px);
+  pointer-events: none;
+}
+.glow-orb-cyan  { background: radial-gradient(circle, rgba(0,245,255,0.15) 0%, transparent 70%); }
+.glow-orb-purple{ background: radial-gradient(circle, rgba(123,47,255,0.2) 0%, transparent 70%); }
+.glow-orb-pink  { background: radial-gradient(circle, rgba(255,0,110,0.12) 0%, transparent 70%); }
+
+/* ─── Profile Picture ────────────────────────────────────── */
+.profile-pic-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+.profile-pic-container::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+  animation: spin-slow 4s linear infinite;
+  z-index: -1;
+}
+.profile-pic-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.3), 0 0 80px rgba(123, 47, 255, 0.2), inset 0 0 40px rgba(0, 245, 255, 0.05);
+}
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Holographic Badge ──────────────────────────────────── */
+.holo-badge {
+  background: linear-gradient(135deg, rgba(0,245,255,0.1), rgba(123,47,255,0.1));
+  border: 1px solid rgba(0,245,255,0.25);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  position: relative;
+  overflow: hidden;
+}
+.holo-badge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 200%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,245,255,0.15), transparent);
+  animation: shimmer 2.5s infinite;
+}
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%  { transform: translateY(-12px) rotate(1deg); }
+  66%  { transform: translateY(-6px) rotate(-1deg); }
+}
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+@keyframes spin-slow  { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spin-slow-r{ from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes shimmer {
+  from { left: -100%; }
+  to   { left: 100%; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50%  { opacity: 1; }
+}
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+  25% { clip-path: inset(40% 0 50% 0); transform: translate(3px, 0); }
+  50% { clip-path: inset(70% 0 20% 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+}
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(50% 0 30% 0); transform: translate(3px, 0); }
+  25% { clip-path: inset(80% 0 5% 0); transform: translate(-3px, 0); }
+  50% { clip-path: inset(10% 0 70% 0); transform: translate(2px, 0); }
+  75% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 0); }
+}
+@keyframes cyber-scan {
+  0% { top: -5%; }
+  100% { top: 105%; }
+}
+@keyframes border-flow {
+  0%   { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0,245,255,0.4); }
+  33%  { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(123,47,255,0.4); }
+  66%  { border-color: var(--neon-pink); box-shadow: 0 0 10px rgba(255,0,110,0.4); }
+  100% { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0,245,255,0.4); }
+}
+@keyframes data-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
+}
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes blink-cursor {
+  0%, 100% { border-right-color: var(--neon-cyan); }
+  50% { border-right-color: transparent; }
+}
+@keyframes particle-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+.animate-float    { animation: float 5s ease-in-out infinite; }
+.animate-float-r  { animation: float-reverse 4s ease-in-out infinite; }
+.animate-spin-slow{ animation: spin-slow 8s linear infinite; }
+.animate-spin-r   { animation: spin-slow-r 12s linear infinite; }
+.animate-pulse-glow{ animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ─── Glitch Effect ──────────────────────────────────────── */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  background: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.glitch::before {
+  color: var(--neon-cyan);
+  -webkit-text-fill-color: var(--neon-cyan);
+  animation: glitch-1 4s infinite;
+  opacity: 0.7;
+}
+.glitch::after {
+  color: var(--neon-pink);
+  -webkit-text-fill-color: var(--neon-pink);
+  animation: glitch-2 4s infinite 0.05s;
+  opacity: 0.7;
+}
+
+/* ─── Progress Bar ───────────────────────────────────────── */
+.cyber-progress {
+  height: 4px;
+  background: rgba(0,245,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.cyber-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-1), var(--neon-cyan));
+  position: relative;
+}
+.cyber-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: -1px;
+  width: 4px; height: 6px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* ─── Hexagon ────────────────────────────────────────────── */
+.hex {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* ─── Video BG Section ───────────────────────────────────── */
+.video-section {
+  position: relative;
+  overflow: hidden;
+}
+.video-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--bg-void) 0%, transparent 20%, transparent 80%, var(--bg-void) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Stat number glow ───────────────────────────────────── */
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--accent-1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(0,245,255,0.4));
+}
+
+/* ─── Timeline line ─────────────────────────────────────── */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+  width: 1px;
+}
+
+/* ─── Particles canvas ───────────────────────────────────── */
+#particles-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }

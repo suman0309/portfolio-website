@@ -20,7 +20,7 @@ export default function ParticleField() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
     if (!ctx) return;
 
     let animId: number;
@@ -38,8 +38,8 @@ export default function ParticleField() {
     function spawnParticle(): Particle {
       const type = Math.random() < 0.7 ? "dot" : Math.random() < 0.5 ? "star" : "circuit";
       return {
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
+        x: Math.random() * canvas!.width,
+        y: Math.random() * canvas!.height,
         vx: (Math.random() - 0.5) * 0.4,
         vy: (Math.random() - 0.5) * 0.4,
         size: type === "star" ? Math.random() * 2 + 1 : Math.random() * 1.5 + 0.5,
@@ -85,7 +85,7 @@ export default function ParticleField() {
     }
 
     function tick() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas!.width, canvas!.height);
 
       // Draw connections
       for (let i = 0; i < particles.length; i++) {
@@ -123,8 +123,8 @@ export default function ParticleField() {
         p.vy *= 0.995;
 
         // Boundaries
-        if (p.x < 0 || p.x > canvas.width) { p.vx *= -1; }
-        if (p.y < 0 || p.y > canvas.height) { p.vy *= -1; }
+        if (p.x < 0 || p.x > canvas!.width) { p.vx *= -1; }
+        if (p.y < 0 || p.y > canvas!.height) { p.vy *= -1; }
 
         const lifeRatio = p.life / p.maxLife;
         const alpha = lifeRatio < 0.1 ? lifeRatio * 10 : lifeRatio > 0.9 ? (1 - lifeRatio) * 10 : 1;
